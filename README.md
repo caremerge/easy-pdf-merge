@@ -23,6 +23,8 @@ merge(source_files,dest_file_path,function(err){
 source_files must be an array of file paths, with two or more file paths, or the module throws an error accordingly.
 dest_file path is the destination path for the merged PDF to be saved.
 
+An optional Java options argument can be passed before the callback to size the JVM heap, either as a number of megabytes (`merge(src, dest, 1024, cb)` runs Java with `-Xmx1024m`) or as a string of `-Xmx`, `-Xms` or `-Xss` options (`merge(src, dest, '-Xmx1024m', cb)`). Any other Java option is rejected with an error.
+
 For all files, it is recommended to give absolute paths to avoid possible path based problems in your code. Or, give paths relative to `process.cwd();` , which is the current working directory of the process. But be careful when giving relative paths, to avoid bugs.
 
 ## Example
